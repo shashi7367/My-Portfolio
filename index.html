@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Sumit Raj Verma</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .splash-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+            gap: 60px;
+        }
+
+        .splash-content {
+            flex: 1;
+            max-width: 560px;
+            text-align: left;
+        }
+
+        .splash-photo-wrapper {
+            flex: 0 0 auto;
+            animation: fadeInScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+            opacity: 0;
+        }
+
+        .splash-photo-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        /* Animated rotating ring */
+        .splash-photo-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-primary);
+            border-right-color: rgba(184, 155, 71, 0.3);
+            animation: ringRotate 6s linear infinite;
+        }
+
+        .splash-photo-ring::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            border-bottom-color: rgba(184, 155, 71, 0.2);
+            border-left-color: rgba(194, 170, 97, 0.4);
+            animation: ringRotate 8s linear infinite reverse;
+        }
+
+        /* Golden gradient glow behind photo */
+        .splash-photo-glow {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(184, 155, 71, 0.15) 0%, transparent 70%);
+            animation: glowPulse 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .splash-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid var(--bg-card);
+            box-shadow: 
+                0 0 0 1px rgba(184, 155, 71, 0.15),
+                0 20px 50px rgba(0, 0, 0, 0.15),
+                0 0 40px rgba(184, 155, 71, 0.08);
+            animation: photoFloat 6s ease-in-out infinite;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .splash-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 0 1px rgba(184, 155, 71, 0.3),
+                0 25px 60px rgba(0, 0, 0, 0.2),
+                0 0 60px rgba(184, 155, 71, 0.15);
+        }
+
+        /* Status dot on photo */
+        .splash-photo-status {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #28c840;
+            border: 3px solid var(--bg-primary);
+            animation: statusPulse 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .splash-greeting {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .splash-greeting::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 28px;
+            height: 2px;
+            background: var(--accent-primary);
+            transform: translateY(-50%);
+        }
+
+        .splash-title {
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.9s ease-out 0.15s forwards;
+            opacity: 0;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .splash-title .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .splash-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.9s ease-out 0.3s forwards;
+            opacity: 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .splash-subtitle span {
+            color: var(--accent-primary);
+        }
+
+        .splash-subtitle-divider {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            opacity: 0.6;
+        }
+
+        .splash-desc {
+            font-size: 0.95rem;
+            color: var(--text-tertiary);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.9s ease-out 0.45s forwards;
+            opacity: 0;
+            max-width: 450px;
+        }
+
+        .splash-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            animation: fadeInUp 0.9s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .splash-btn {
+            font-size: 1rem;
+            padding: 14px 36px;
+            box-shadow: 0 10px 30px -5px rgba(184, 155, 71, 0.35);
+        }
+
+        .splash-btn:hover {
+            box-shadow: 0 15px 40px -5px rgba(184, 155, 71, 0.55);
+            transform: translateY(-3px);
+        }
+
+        .splash-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .splash-btn-secondary:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(184, 155, 71, 0.1);
+        }
+
+        .splash-btn-secondary svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .splash-btn-secondary:hover svg {
+            transform: translateY(2px);
+        }
+
+        .splash-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(40, 200, 64, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(40, 200, 64, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .splash-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .splash-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .splash-greeting {
+                padding-left: 0;
+            }
+
+            .splash-greeting::before {
+                display: none;
+            }
+
+            .splash-photo-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .splash-photo {
+                width: 220px;
+                height: 220px;
+            }
+
+            .splash-subtitle {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .splash-desc {
+                text-align: center;
+            }
+
+            .splash-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-glow" id="splashGlow"></div>
+    <canvas id="splash-canvas" class="splash-particles"></canvas>
+
+    <div class="splash-container">
+        <div class="splash-content">
+            <span class="splash-greeting">Welcome</span>
+            <h1 class="splash-title">I'm <span class="highlight">Sumit Raj</span><br>Verma</h1>
+            <p class="splash-subtitle">
+                Software Developer
+                <span class="splash-subtitle-divider"></span>
+                Cloud Enthusiast
+                <span class="splash-subtitle-divider"></span>
+                Problem Solver
+            </p>
+            <p class="splash-desc">
+                Crafting efficient solutions with C++, Python, and Django. Cloud-certified professional passionate about building scalable applications.
+            </p>
+            <div class="splash-actions">
+                <a href="portfolio.html" class="btn btn-primary splash-btn">
+                    <span>View Portfolio</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="SRV.pdf" class="splash-btn-secondary" download>
+                    <i data-lucide="download"></i>
+                    <span>Resume</span>
+                </a>
+            </div>
+        </div>
+        <div class="splash-photo-wrapper">
+            <div class="splash-photo-container">
+                <div class="splash-photo-glow"></div>
+                <div class="splash-photo-ring"></div>
+                <img src="profile.jpg" alt="Sumit Raj Verma" class="splash-photo">
+                <div class="splash-photo-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Cursor Glow Animation
+        const glow = document.getElementById('splashGlow');
+        document.addEventListener('mousemove', (e) => {
+            requestAnimationFrame(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            });
+        });
+
+        // Simple Golden Particles System for Splash Page
+        const canvas = document.getElementById('splash-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(184, 155, 71, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const numberOfParticles = Math.floor((canvas.width * canvas.height) / 15000);
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            // Golden connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        const opacity = 1 - (distance / 150);
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(184, 155, 71, ${opacity * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+    </script>
+</body>
+
+</html>
