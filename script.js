@@ -205,10 +205,10 @@ function initTypewriter() {
     const texts = [
         'Software Developer',
         'Backend Engineer',
-        'Cloud Enthusiast',
+        'Data Analyst',
         'Problem Solver',
-        'DSA Practitioner',
-        'Django Developer'
+        'Django Developer',
+        'Power BI Enthusiast'
     ];
 
     let textIndex = 0;
